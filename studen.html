@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Form</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 330px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.gender {
+  margin-bottom: 15px;
+}
+
+.gender label {
+  margin-right: 15px;
+  font-weight: normal;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  width: 48%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  background: #007bff;
+}
+
+.reset-btn {
+  background: #dc3545;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Registration</h2>
+
+  <form onsubmit="return validateForm()">
+
+    <!-- Name -->
+    <label>Student Name:</label>
+    <input type="text" id="name" oninput="capitalizeName()" required>
+
+    <!-- Phone -->
+    <label>Phone Number:</label>
+    <input type="text" id="phone" placeholder="61XXXXXXXX" required>
+
+    <!-- Age -->
+    <label>Age:</label>
+    <input type="number" id="age" required>
+
+    <!-- Course -->
+    <label>Course:</label>
+    <select id="course" required>
+      <option value="">Select Course</option>
+      <option>Computer Science</option>
+      <option>Business</option>
+      <option>Engineering</option>
+      <option>Medicine</option>
+    </select>
+
+    <!-- Gender -->
+    <div class="gender">
+      <label><input type="radio" name="gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button type="submit" class="submit-btn">Submit</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+
+  </form>
+</div>
+
+<script>
+// Capitalize Name
+function capitalizeName() {
+  let nameInput = document.getElementById("name");
+  let words = nameInput.value.split(" ");
+  
+  for (let i = 0; i < words.length; i++) {
+    if (words[i]) {
+      words[i] = words[i][0].toUpperCase() + words[i].substring(1).toLowerCase();
+    }
+  }
+  nameInput.value = words.join(" ");
+}
+
+// Validation
+function validateForm() {
+  let phone = document.getElementById("phone").value;
+  let age = document.getElementById("age").value;
+  let gender = document.querySelector('input[name="gender"]:checked');
+  let course = document.getElementById("course").value;
+
+  // Phone check
+  if (!phone.startsWith("61")) {
+    alert("❌ Phone number must start with 61 (Hormuud)");
+    return false;
+  }
+
+  if (!/^[0-9]+$/.test(phone)) {
+    alert("❌ Phone number must contain only digits");
+    return false;
+  }
+
+  // Age check
+  if (age < 18) {
+    alert("❌ Student must be at least 18 years old");
+    return false;
+  }
+
+  // Course check
+  if (course === "") {
+    alert("❌ Please select a course");
+    return false;
+  }
+
+  // Gender check
+  if (!gender) {
+    alert("❌ Please select gender");
+    return false;
+  }
+
+  alert("✅ Student registered successfully");
+  return true;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Form</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  width: 48%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  background: #28a745;
+}
+
+.reset-btn {
+  background: #dc3545;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>Appointment Form</h2>
+
+  <form onsubmit="return validateForm()">
+
+    <!-- Name -->
+    <label>Full Name:</label>
+    <input type="text" id="name" required>
+
+    <!-- Phone -->
+    <label>Phone Number:</label>
+    <input type="text" id="phone" placeholder="61XXXXXXXX" required>
+
+    <!-- District -->
+    <label>District:</label>
+    <select id="district" required>
+      <option value="">Select District</option>
+      <option>Hodan</option>
+      <option>Howlwadaag</option>
+      <option>Wadajir</option>
+      <option>Daynile</option>
+      <option>Yaaqshiid</option>
+      <option>Heliwaa</option>
+    </select>
+
+    <!-- Day -->
+    <label>Day:</label>
+    <select id="day" required>
+      <option value="">Select Day</option>
+      <option>Saturday</option>
+      <option>Sunday</option>
+      <option>Monday</option>
+      <option>Tuesday</option>
+      <option>Wednesday</option>
+      <option>Thursday</option>
+    </select>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button type="submit" class="submit-btn">Submit</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+
+  </form>
+</div>
+
+<script>
+function validateForm() {
+  let phone = document.getElementById("phone").value;
+  let district = document.getElementById("district").value;
+  let day = document.getElementById("day").value;
+
+  // Phone check
+  if (!phone.startsWith("61")) {
+    alert("❌ Phone number must start with 61 (Hormuud)");
+    return false;
+  }
+
+  if (!/^[0-9]+$/.test(phone)) {
+    alert("❌ Phone must be digits only");
+    return false;
+  }
+
+  // District-Day mapping
+  let schedule = {
+    "Hodan": "Saturday",
+    "Howlwadaag": "Sunday",
+    "Wadajir": "Monday",
+    "Daynile": "Tuesday",
+    "Yaaqshiid": "Wednesday",
+    "Heliwaa": "Thursday"
+  };
+
+  if (schedule[district] !== day) {
+    alert("❌ Degmada iyo maalinta isma waafaqsana!");
+    return false;
+  }
+
+  alert("✅ Appointment registered successfully");
+  return true;
+}
+</script>
+
+</body>
+</html>
